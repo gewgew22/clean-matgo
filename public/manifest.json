@@ -1,0 +1,25 @@
+{
+  "name": "클린 맞고 (Clean Matgo)",
+  "short_name": "클린 맞고",
+  "description": "광고와 인앱 결제 유도 없이 쾌적하게 즐기는 개인용 모바일 맞고 웹앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1F6FA",
+  "theme_color": "#0284C7",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300">
+  <defs>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#FFFDF5"/>
+    </linearGradient>
+    <clipPath id="innerClip">
+      <rect x="12" y="12" width="176" height="276" rx="10" ry="10"/>
+    </clipPath>
+  </defs>
+  <!-- 외곽 화투 붉은 프레임 -->
+  <rect x="2" y="2" width="196" height="296" rx="16" ry="16" fill="#B91C1C" stroke="#7F1D1D" stroke-width="3"/>
+  <!-- 내부 한지 영역 -->
+  <rect x="12" y="12" width="176" height="276" rx="10" ry="10" fill="url(#paperGrad)"/>
+  <g clip-path="url(#innerClip)">
+    
+  <g transform="">
+    <path d="M40,288 Q52,180 78,108" stroke="#15803D" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M96,288 Q92,190 108,118" stroke="#16A34A" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M150,288 Q142,190 124,132" stroke="#15803D" stroke-width="9" fill="none" stroke-linecap="round"/>
+    
+      <g transform="translate(78,102)">
+        <ellipse cx="0" cy="-12" rx="11" ry="18" fill="#7C3AED"/>
+        <ellipse cx="-12" cy="4" rx="12" ry="9" fill="#6D28D9" transform="rotate(-24 -12 4)"/>
+        <ellipse cx="12" cy="4" rx="12" ry="9" fill="#8B5CF6" transform="rotate(24 12 4)"/>
+        <circle cx="0" cy="0" r="5" fill="#FDE047"/>
+      </g>
+      <g transform="translate(112,114)">
+        <ellipse cx="0" cy="-12" rx="11" ry="18" fill="#7C3AED"/>
+        <ellipse cx="-12" cy="4" rx="12" ry="9" fill="#6D28D9" transform="rotate(-24 -12 4)"/>
+        <ellipse cx="12" cy="4" rx="12" ry="9" fill="#8B5CF6" transform="rotate(24 12 4)"/>
+        <circle cx="0" cy="0" r="5" fill="#FDE047"/>
+      </g>
+      <g transform="translate(130,134)">
+        <ellipse cx="0" cy="-12" rx="11" ry="18" fill="#7C3AED"/>
+        <ellipse cx="-12" cy="4" rx="12" ry="9" fill="#6D28D9" transform="rotate(-24 -12 4)"/>
+        <ellipse cx="12" cy="4" rx="12" ry="9" fill="#8B5CF6" transform="rotate(24 12 4)"/>
+        <circle cx="0" cy="0" r="5" fill="#FDE047"/>
+      </g>
+  </g>
+  <g>
+    <rect x="12" y="218" width="176" height="70" fill="#0EA5E9" fill-opacity="0.25"/>
+    <polygon points="12,240 125,200 188,216 188,244 125,228 12,268" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+    <line x1="60" y1="224" x2="60" y2="278" stroke="#451A03" stroke-width="6"/>
+    <line x1="130" y1="205" x2="130" y2="274" stroke="#451A03" stroke-width="6"/>
+  </g>
+  </g>
+  <!-- 내부 테두리 라인 -->
+  <rect x="12" y="12" width="176" height="276" rx="10" ry="10" fill="none" stroke="#1E293B" stroke-opacity="0.16" stroke-width="1.5"/>
+  
+  <g transform="translate(22, 22)">
+    <rect x="0" y="0" width="32" height="32" rx="8" fill="#0F172A" fill-opacity="0.78"/>
+    <text x="16" y="22" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#FFFDF5">5</text>
+  </g>
+  
+</svg>

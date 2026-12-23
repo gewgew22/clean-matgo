@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="42" fill="#0F4C3A"/>
+  <g transform="translate(84, 96) rotate(-14)">
+    <rect x="-38" y="-56" width="76" height="112" rx="9" fill="#991B1B" stroke="#7F1D1D" stroke-width="2.5"/>
+    <rect x="-32" y="-50" width="64" height="100" rx="6" fill="#B91C1C"/>
+  </g>
+  <g transform="translate(106, 96) rotate(8)">
+    <rect x="-38" y="-56" width="76" height="112" rx="9" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5"/>
+    <rect x="-33" y="-51" width="66" height="102" rx="6" fill="#FFFDF5"/>
+    <circle cx="8" cy="-20" r="16" fill="#DC2626"/>
+    <ellipse cx="5" cy="-6" rx="20" ry="9" fill="#15803D"/>
+    <ellipse cx="-12" cy="10" rx="16" ry="8" fill="#16A34A"/>
+    <circle cx="-17" cy="-35" r="9" fill="#DC2626" stroke="#FDE047" stroke-width="1.8"/>
+    <text x="-17" y="-31.5" text-anchor="middle" font-family="serif" font-size="10" font-weight="900" fill="#FEF08A">光</text>
+  </g>
+</svg>
