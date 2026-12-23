@@ -1,4 +1,4 @@
-const CACHE_NAME = 'clean-matgo-v1';
+const CACHE_NAME = 'clean-matgo-v2';
 
 const CARD_IDS = [
   ...Array.from({ length: 12 }, (_, m) =>
@@ -13,8 +13,8 @@ const RELATIVE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icons/icon-192.svg',
-  './icons/icon-512.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
   ...CARD_IDS.map((id) => `./assets/cards/${id}.svg`),
 ];
 

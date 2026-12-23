@@ -25,6 +25,7 @@ import {
   saveStats,
   type PlayerStats,
 } from './utils/storage';
+import { usePwaInstall } from './hooks/usePwaInstall';
 import { useTheme } from './hooks/useTheme';
 import { registerZoomPrevention } from './utils/preventZoom';
 import { CardDetailModal } from './components/CardDetailModal';
@@ -87,6 +88,7 @@ const HEAVY_EVENTS = new Set<SpecialEventType>([
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
+  const { canInstall, promptInstall } = usePwaInstall();
 
   const [activeTab, setActiveTab] = useState<ViewTab>('table');
   const [settings, setSettings] = useState<RuleSettings>(() => loadSettings());
@@ -456,6 +458,27 @@ export function App() {
           </nav>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            {canInstall && (
+              <button
+                id="btn-pwa-install"
+                type="button"
+                onClick={async () => {
+                  const accepted = await promptInstall();
+                  if (accepted) {
+                    pushToast('클린 맞고 앱이 설치되었습니다!', 'success');
+                  }
+                }}
+                aria-label="앱 설치"
+                className="inline-flex items-center gap-1 px-2.5 h-9 rounded-xl text-xs font-bold text-white cursor-pointer transition-all hover:opacity-90 active:scale-[0.97] shadow-sm"
+                style={{ backgroundColor: 'var(--color-primary)' }}
+              >
+                <span className="material-symbols-outlined text-[18px]">
+                  install_mobile
+                </span>
+                <span className="hidden sm:inline">앱 설치</span>
+              </button>
+            )}
+
             <button
               id="btn-sound-toggle"
               type="button"
