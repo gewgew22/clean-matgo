@@ -9,6 +9,7 @@ import {
   playHandCard,
   selectFloorCard,
   type MatgoGameState,
+  type PlayerId,
   type SpecialEvent,
   type SpecialEventType,
 } from './engine/matgoEngine';
@@ -28,6 +29,10 @@ import {
 import { usePwaInstall } from './hooks/usePwaInstall';
 import { useTheme } from './hooks/useTheme';
 import { registerZoomPrevention } from './utils/preventZoom';
+import {
+  CapturedCardsModal,
+  type CapturedFilterKey,
+} from './components/CapturedCardsModal';
 import { CardDetailModal } from './components/CardDetailModal';
 import { CardEncyclopedia } from './components/CardEncyclopedia';
 import type { ActiveCalligraphyEffect } from './components/EffectOverlay';
@@ -101,6 +106,10 @@ export function App() {
   );
   const [isDealing, setIsDealing] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [capturedViewer, setCapturedViewer] = useState<{
+    owner: PlayerId;
+    category: CapturedFilterKey;
+  } | null>(null);
   const [activeCard, setActiveCard] = useState<HwatuCard | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [shakeKey, setShakeKey] = useState(0);
@@ -547,6 +556,9 @@ export function App() {
             onNewGame={() => startNewGame(false)}
             onRefillMoney={handleRefillMoney}
             onInspectCard={setActiveCard}
+            onOpenCapturedViewer={(owner, category = 'all') =>
+              setCapturedViewer({ owner, category })
+            }
           />
         ) : (
           <CardEncyclopedia
@@ -587,6 +599,14 @@ export function App() {
           pushToast('전적을 초기화했습니다.', 'info');
         }}
         onClose={() => setSettingsOpen(false)}
+      />
+      <CapturedCardsModal
+        open={capturedViewer !== null}
+        game={game}
+        initialOwner={capturedViewer?.owner ?? 'player'}
+        initialCategory={capturedViewer?.category ?? 'all'}
+        onClose={() => setCapturedViewer(null)}
+        onInspectCard={setActiveCard}
       />
       <CardDetailModal card={activeCard} onClose={() => setActiveCard(null)} />
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />

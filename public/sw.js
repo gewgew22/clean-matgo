@@ -1,4 +1,4 @@
-const CACHE_NAME = 'clean-matgo-v2';
+const CACHE_NAME = 'clean-matgo-v3';
 
 const CARD_IDS = [
   ...Array.from({ length: 12 }, (_, m) =>

@@ -5,9 +5,11 @@ import {
   canBombMonth,
   canShakeMonth,
   type MatgoGameState,
+  type PlayerId,
 } from '../engine/matgoEngine';
 import { calculateScore } from '../engine/scoreCalculator';
 import type { HwatuCard } from '../types/game';
+import type { CapturedFilterKey } from './CapturedCardsModal';
 import {
   EffectOverlay,
   type ActiveCalligraphyEffect,
@@ -30,62 +32,92 @@ interface GameTableViewProps {
   onNewGame: () => void;
   onRefillMoney: () => void;
   onInspectCard: (card: HwatuCard) => void;
+  onOpenCapturedViewer: (owner: PlayerId, category?: CapturedFilterKey) => void;
 }
 
 interface CapturedZoneProps {
+  owner: PlayerId;
   label: string;
   gwang: HwatuCard[];
   yeol: HwatuCard[];
   tti: HwatuCard[];
   pi: HwatuCard[];
   piDisplayCount: number;
-  onInspectCard: (card: HwatuCard) => void;
+  onOpenViewer: (owner: PlayerId, category?: CapturedFilterKey) => void;
 }
 
 function CapturedZone({
+  owner,
   label,
   gwang,
   yeol,
   tti,
   pi,
   piDisplayCount,
-  onInspectCard,
+  onOpenViewer,
 }: CapturedZoneProps) {
   const groups = [
-    { key: 'gwang', label: CATEGORY_LABELS.gwang, cards: gwang, count: gwang.length },
-    { key: 'yeol', label: CATEGORY_LABELS.yeol, cards: yeol, count: yeol.length },
-    { key: 'tti', label: CATEGORY_LABELS.tti, cards: tti, count: tti.length },
-    { key: 'pi', label: CATEGORY_LABELS.pi, cards: pi, count: piDisplayCount },
+    { key: 'gwang' as const, label: CATEGORY_LABELS.gwang, cards: gwang, count: gwang.length },
+    { key: 'yeol' as const, label: CATEGORY_LABELS.yeol, cards: yeol, count: yeol.length },
+    { key: 'tti' as const, label: CATEGORY_LABELS.tti, cards: tti, count: tti.length },
+    { key: 'pi' as const, label: CATEGORY_LABELS.pi, cards: pi, count: piDisplayCount },
   ];
+
+  const totalCards = gwang.length + yeol.length + tti.length + pi.length;
+  const MAX_VISIBLE = 4;
 
   return (
     <div
       aria-label={label}
-      className="grid grid-cols-4 gap-1.5 rounded-xl bg-black/25 px-2 py-1.5 border border-white/10"
+      className="rounded-xl bg-black/25 px-2 py-1.5 border border-white/10 space-y-1"
     >
-      {groups.map((g) => (
-        <div key={g.key} className="min-w-0">
-          <div className="flex items-center justify-between text-[10px] text-emerald-100/80 mb-1 px-0.5">
-            <span>{g.label}</span>
-            <span className="font-bold text-amber-200">{g.count}</span>
-          </div>
-          <div className="flex items-center -space-x-5 min-h-[48px] px-0.5 overflow-hidden">
-            {g.cards.length === 0 ? (
-              <div className="w-8 h-12 rounded-md border border-dashed border-white/15 bg-black/15" />
-            ) : (
-              g.cards.slice(-5).map((card) => (
-                <HwatuCardView
-                  key={card.id}
-                  card={card}
-                  size="xs"
-                  interactive
-                  onClick={() => onInspectCard(card)}
-                />
-              ))
-            )}
-          </div>
-        </div>
-      ))}
+      <div className="flex items-center justify-between px-0.5">
+        <span className="text-[10px] font-semibold text-emerald-100/75">
+          {label} ({totalCards}장)
+        </span>
+        <button
+          type="button"
+          onClick={() => onOpenViewer(owner, 'all')}
+          className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-bold text-amber-200 cursor-pointer transition-colors"
+        >
+          <span className="material-symbols-outlined text-[13px]">zoom_in</span>
+          <span>크게보기</span>
+        </button>
+      </div>
+
+      <div className="grid grid-cols-4 gap-1.5">
+        {groups.map((g) => {
+          const overflow = Math.max(0, g.cards.length - MAX_VISIBLE);
+          return (
+            <button
+              key={g.key}
+              type="button"
+              onClick={() => onOpenViewer(owner, g.key)}
+              title={`${label} - ${g.label} 크게보기`}
+              className="min-w-0 text-left rounded-lg p-1 -m-0.5 hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <div className="flex items-center justify-between text-[10px] text-emerald-100/80 mb-1 px-0.5">
+                <span>{g.label}</span>
+                <span className="font-bold text-amber-200">{g.count}</span>
+              </div>
+              <div className="relative flex items-center -space-x-5 min-h-[48px] px-0.5 overflow-hidden">
+                {g.cards.length === 0 ? (
+                  <div className="w-8 h-12 rounded-md border border-dashed border-white/15 bg-black/15" />
+                ) : (
+                  g.cards.slice(-MAX_VISIBLE).map((card) => (
+                    <HwatuCardView key={card.id} card={card} size="xs" />
+                  ))
+                )}
+                {overflow > 0 && (
+                  <span className="absolute right-0.5 bottom-0.5 px-1.5 py-0.2 rounded-full bg-slate-950/90 border border-amber-300/60 text-[9px] font-extrabold text-amber-200 shadow">
+                    +{overflow}
+                  </span>
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -100,6 +132,7 @@ export function GameTableView({
   onNewGame,
   onRefillMoney,
   onInspectCard,
+  onOpenCapturedViewer,
 }: GameTableViewProps) {
   const [showMatchHint, setShowMatchHint] = useState(true);
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
@@ -244,13 +277,14 @@ export function GameTableView({
           </div>
 
           <CapturedZone
+            owner="ai"
             label="AI 획득 패"
             gwang={ai.captured.gwang}
             yeol={ai.captured.yeol}
             tti={ai.captured.tti}
             pi={ai.captured.pi}
             piDisplayCount={aiScore.piCount}
-            onInspectCard={onInspectCard}
+            onOpenViewer={onOpenCapturedViewer}
           />
         </section>
 
@@ -421,13 +455,14 @@ export function GameTableView({
           className="px-3 pt-2.5 pb-3.5 space-y-2.5 border-t border-white/10 bg-black/20"
         >
           <CapturedZone
+            owner="player"
             label="내 획득 패"
             gwang={player.captured.gwang}
             yeol={player.captured.yeol}
             tti={player.captured.tti}
             pi={player.captured.pi}
             piDisplayCount={playerScore.piCount}
-            onInspectCard={onInspectCard}
+            onOpenViewer={onOpenCapturedViewer}
           />
 
           <div className="flex items-center justify-between gap-2 px-0.5">
